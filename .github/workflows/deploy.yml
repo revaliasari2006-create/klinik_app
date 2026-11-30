@@ -17,22 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "klinik_app_bukti_janji (1)"
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cek isi repositori
+      - name: Cek isi proyek
         run: |
-          echo "== Isi root =="
           ls -la
-          test -f pubspec.yaml || (echo "ERROR: pubspec.yaml tidak ada di root repositori" && exit 1)
+          test -f pubspec.yaml || (echo "ERROR: pubspec.yaml tidak ditemukan" && exit 1)
 
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: false
-
-      - name: Versi Flutter
-        run: flutter --version
 
       - name: Install dependencies
         run: flutter pub get
@@ -44,7 +43,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: build/web
+          path: "klinik_app_bukti_janji (1)/build/web"
 
   deploy:
     needs: build
